@@ -24,10 +24,20 @@ function render() {
   const route = decodeURIComponent(location.hash.slice(2))
   const note = notes.find(item => item.id === route)
   const saved = route === 'saved'
-  get('#home').classList.toggle('active', !saved)
+  const practice = route === 'practice'
+  get('#practice').classList.toggle('active', practice)
+  get('#home').classList.toggle('active', !saved && !practice)
   get('#saved').classList.toggle('active', saved)
   get('#reader').hidden = !note
-  get('#library').hidden = !!note
+  get('#library').hidden = !!note || practice
+  get('#bank').hidden = !practice
+  search.placeholder = practice ? '搜索题型、解法或题目' : '搜索笔记或公式'
+  search.setAttribute('aria-label', search.placeholder)
+  if (practice) {
+    document.title = '习题库 · 拾页'
+    renderBank()
+    return
+  }
   document.title = (note ? note.title : saved ? '我的收藏' : '学习笔记') + ' · 拾页'
   if (note) {
     const button = get('#save')
@@ -120,15 +130,17 @@ new ResizeObserver(draw).observe(get('canvas'))
 window.onhashchange = () => {render(); window.scrollTo(0,0)}
 search.oninput = () => {
   category = '全部'
-  if (get('#library').hidden) location.hash = '#/'
+  if (!get('#reader').hidden) location.hash = '#/'
   else render()
 }
 get('#home').onclick = () => {search.value='';category='全部';render()}
 get('#saved').onclick = get('#home').onclick
+get('#practice').onclick = get('#home').onclick
 document.onkeydown = event => {
   if (event.key === '/' && document.activeElement !== search) {
     event.preventDefault()
     search.focus()
   }
 }
+setupBank()
 render()

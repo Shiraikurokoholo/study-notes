@@ -58,7 +58,26 @@ eqn,eqnblock,.katex-display{display:block;overflow:auto;padding:6px 0}
 article .katex{font-size:1.1em}
 article eq{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
 main{padding-bottom:80px}
+#bank{max-width:840px;margin:26px auto}
+#bank h1{font-size:32px}
+.choices{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.choices select{background:white;color:var(--ink);font:inherit;border:1px solid #bbcbd8;padding:8px;border-radius:7px}
+.choices button,.problem summary{color:var(--blue);cursor:pointer}
+.problem{border-top:1px solid var(--line);padding:18px 0 22px}
+.problem .tools{font-size:14px;color:var(--muted);padding:0;border:0}
+.problem .task{font-size:18px}
+.problem .katex{font-size:1.1em}
+.problem details{padding:6px 0}
+.problem details div{background:#edf3f8;border-radius:8px;padding:1px 16px;overflow:auto}
+.problem details strong{color:var(--blue)}
+.problem eq{display:inline-block;vertical-align:middle;max-width:100%;overflow:auto;padding-block:4px}
+@media(max-width:820px){.bar{gap:18px}.search input{width:140px}}
 @media(max-width:690px){
+nav{gap:15px}
+.choices{font-size:14px;gap:10px}
+.choices select{padding:6px 2px}
+.choices button{padding:6px 0}
+.problem .tools{font-size:13px}
 .bar,main{padding-left:18px;padding-right:18px}
 .bar{gap:14px;flex-wrap:wrap;padding-block:14px}
 nav{margin-left:auto}

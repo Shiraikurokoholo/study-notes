@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>拾页 · 学习笔记</title>
 <link rel="stylesheet" href="lib/katex.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header><div class="bar">
 <a class="brand" href="#/"><span class="mark">∿</span>拾页</a>
-<nav><a href="#/" id="home">笔记</a><a href="#/saved" id="saved">收藏</a></nav>
+<nav><a href="#/" id="home">笔记</a><a href="#/practice" id="practice">习题库</a><a href="#/saved" id="saved">收藏</a></nav>
 <label class="search"><span aria-hidden="true"></span><input type="search" placeholder="搜索笔记或公式" aria-label="搜索笔记或公式"><kbd>/</kbd></label>
 </div></header>
 <main>
@@ -22,6 +22,16 @@
 <div id="filters"></div>
 <div id="list"></div>
 </section>
+<section id="bank" hidden>
+<h1>习题库</h1>
+<div class="choices">
+  <label>题型 <select id="type"></select></label>
+  <label>解法 <select id="method"></select></label>
+  <button id="reset">重置</button>
+</div>
+<p class="desc" id="total" aria-live="polite"></p>
+<div id="questions"></div>
+</section>
 <section id="reader" hidden>
 <div class="tools"><a href="#/" id="back">← 全部笔记</a><button id="save"></button></div>
 <article></article>
@@ -30,6 +40,7 @@
 <script src="lib/markdown-it.js"></script>
 <script src="lib/katex.min.js"></script>
 <script src="lib/texmath.js"></script>
-<script src="notes.js"></script>
-<script src="app.js"></script>
+<script src="notes.js?v=2"></script>
+<script src="practice.js"></script>
+<script src="app.js?v=3"></script>
 </body></html>
