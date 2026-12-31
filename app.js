@@ -33,9 +33,26 @@ function render() {
     const button = get('#save')
     button.textContent = favorites.has(note.id) ? '★ 已收藏' : '☆ 收藏'
     button.onclick = () => toggle(note.id)
-    get('article').innerHTML = md.render(note.body)
+    const article = get('article')
+    if (article.dataset.note === note.id) return
+    article.dataset.note = note.id
+    const [quick, full] = note.body.split('<!-- full -->')
+    article.innerHTML = md.render(quick)
+    if (full) {
+      article.prepend(element('div', '考前速记', 'label'))
+      const details = document.createElement('details')
+      const summary = element('summary', '展开详细笔记')
+      const content = element('div', '')
+      content.innerHTML = md.render(full)
+      details.append(summary, content)
+      details.ontoggle = () => {
+        summary.textContent = details.open ? '收起详细笔记' : '展开详细笔记'
+      }
+      article.append(details)
+    }
     return
   }
+  delete get('article').dataset.note
   const source = saved ? notes.filter(item => favorites.has(item.id)) : notes
   get('.cover h1').textContent = saved ? '我的收藏' : '学习笔记'
   const categories = [...new Set(source.map(item => item.category))]

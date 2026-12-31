@@ -43,6 +43,11 @@ h1{font-size:42px;margin:8px 0;line-height:1.4}
 #save{color:var(--blue)}
 article{font-size:17px;line-height:1.95;overflow-wrap:anywhere}
 article h1{font-size:34px;margin-top:32px}
+article .label{margin-top:26px;color:var(--blue);font:600 15px system-ui}
+article .label+h1{margin:6px 0 20px}
+article>p strong:first-child{color:var(--blue)}
+article details{margin-top:26px;border-top:1px solid var(--line)}
+article summary{padding:15px 0;cursor:pointer;color:var(--blue);font-weight:600}
 article h2{font-size:24px;margin:38px 0 12px}
 article h3{font-size:19px}
 article a{text-decoration:underline}
